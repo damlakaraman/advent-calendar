@@ -14,6 +14,33 @@ function SceneToggle({ enabled, label, icon, onClick, accessibleLabel }) {
     <span>{label} {enabled ? 'Açık' : 'Kapalı'}</span><span aria-hidden="true">{icon}</span>
   </button>
 }
+function Bulut() {
+  const [phase, setPhase] = useState(0)
+  const [named, setNamed] = useState(false)
+  const track = useRef(null)
+  const mover = useRef(null)
+  const phases = ['sit', 'walk', 'groom', 'sleep']
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const timer = window.setTimeout(() => setPhase(previous => (previous + 1) % 4), [4000, 12000, 6500, 14000][phase])
+    let movement
+    if (phase === 1 && track.current && mover.current) {
+      const distance = Math.max(0, track.current.clientWidth - mover.current.clientWidth - 8)
+      movement = mover.current.animate([{ transform: 'translateX(0)' }, { transform: `translateX(${distance}px)` }], { duration: 12000, easing: 'linear', fill: 'none' })
+    }
+    return () => { window.clearTimeout(timer); movement?.cancel() }
+  }, [phase])
+  useEffect(() => {
+    if (!named) return
+    const timer = window.setTimeout(() => setNamed(false), 3000)
+    return () => window.clearTimeout(timer)
+  }, [named])
+  return <div ref={track} className={`bulut-stage-v20 bulut-${phases[phase]}`}>
+    <div ref={mover} className="bulut-motion-v20" style={{ left: 0, right: 'auto', bottom: 0, top: 'auto' }}><button className={`bulut-cat ${named ? 'show-name' : ''}`} type="button" aria-label="Bulut, krem gövdeli koyu gri yüzlü kedi" onClick={() => setNamed(previous => !previous)}>
+      <span className="bulut-name">Bulut</span><span className="bulut-facing" aria-hidden="true"><span className="bulut-sprite"/></span>
+    </button></div>
+  </div>
+}
 function Surprise({ day, onClose }) {
   const dialog = useRef(null)
   const [candlesOut, setCandlesOut] = useState(false)
@@ -94,13 +121,11 @@ export default function App() {
   const [opened, setOpened] = useState(readOpened)
   const [colored, setColored] = useState([])
   const [selected, setSelected] = useState(null)
-  const [preview, setPreview] = useState(false)
-  const progress = opened.filter(day => day <= 30).length
   useEffect(() => { try { localStorage.setItem(storageKey, JSON.stringify(opened)) } catch { /* Storage may be unavailable. */ } }, [opened])
   function openDay(day) {
     setSelected(day)
     setColored(previous => previous.includes(day) ? previous : [...previous, day])
-    if (!preview) setOpened(previous => previous.includes(day) ? previous : [...previous, day])
+    setOpened(previous => previous.includes(day) ? previous : [...previous, day])
   }
   return <main className={`winter ${snow ? '' : 'snow-off'} ${back ? 'calendar-mode' : 'street-mode'}`} onPlayCapture={handleSurprisePlay} onPauseCapture={handleSurpriseStop} onEndedCapture={handleSurpriseStop} onErrorCapture={handleSurpriseStop}>
     <audio ref={ambience} src="/audio/ambience.mp3" loop preload="none" aria-label="Piyano ve şömine ambiyansı"/>
@@ -111,10 +136,9 @@ export default function App() {
     <section className={`scene ${back ? 'back-view' : ''}`} aria-label={back ? 'Sürpriz takviminin bulunduğu arka cephe' : 'Karlı sokaktaki sıcak apartman'}>
       <img className="scene-art" src="/images/winter-village.webp" alt="Karlar altında, ışıklı çamlarla çevrili sıcak bir ev ve komşu evler"/>
       <div className="painted-smoke" aria-hidden="true"><i/><i/><i/></div>
-      {back && <div className="calendar-panel"><div className="calendar-windows">{titles.map((title, i) => <button key={title} className={`window calendar-window ${colored.includes(i + 1) ? 'opened' : ''} ${i === 7 ? 'birthday-window' : ''}`} onClick={() => openDay(i + 1)} aria-label={`${i + 1}. pencere${i === 7 ? ', doğum günü' : ''}${colored.includes(i + 1) ? ', bu ziyaretinde açıldı' : ''}`}><span className="shutters"/><span className="day-number">{i + 1}</span>{i === 7 && <span className="ribbon" aria-hidden="true">✧</span>}</button>)}</div><button className="final-envelope" onClick={() => openDay(31)} aria-label="31 Aralık final zarfını aç">✉ <span>31 · Yeni yıl zarfı</span>{opened.includes(31) && ' ♡'}</button></div>}
+      {back && <div className="calendar-panel"><span className="holiday-garland" aria-hidden="true"/><div className="calendar-windows">{titles.map((title, i) => <button key={title} className={`window calendar-window ${colored.includes(i + 1) ? 'opened' : ''} ${i === 7 ? 'birthday-window' : ''}`} onClick={() => openDay(i + 1)} aria-label={`${i + 1}. pencere${i === 7 ? ', doğum günü' : ''}${colored.includes(i + 1) ? ', bu ziyaretinde açıldı' : ''}`}><span className="shutters"/><span className="day-number">{i + 1}</span>{i === 7 && <span className="ribbon" aria-hidden="true">✧</span>}</button>)}</div><div className="calendar-cat-strip"><Bulut/></div></div>}
     </section>
     <button className={`garden-sign ${back ? 'return-sign' : ''}`} onClick={toggleGarden} aria-label={back ? 'Sokağa dön' : 'Arka bahçedeki takvimi aç'}><img src="/images/garden-sign.webp" alt=""/><span>{back ? 'Sokağa Dön' : 'Arka Bahçe'}</span></button>
-    {back && <section className="scene-actions"><p className="progress" aria-live="polite">30 sürprizden <strong>{progress}</strong>’ini keşfettin.</p><progress value={progress} max="30" aria-label="Keşfedilen sürprizler"/><label className="preview"><input type="checkbox" checked={preview} onChange={e => setPreview(e.target.checked)}/> Hazırlık önizlemesi</label></section>}
     {selected !== null && <Surprise key={selected} day={selected} onClose={closeSurprise}/>}
   </main>
 }

@@ -155,3 +155,158 @@
  .calendar-mode .calendar-windows{grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:48px}
  .calendar-mode .story-heading h1{font-size:25px}
 }
+/* Arka bahçe: geniş masaüstü takvimi. Mobil kurallar korunur. */
+@media(min-width:701px){
+ .calendar-mode .calendar-panel{top:clamp(132px,15dvh,165px);bottom:65px;width:min(920px,calc(100% - 380px));max-width:none;max-height:none;padding:clamp(20px,3dvh,34px) clamp(24px,3vw,44px);justify-content:flex-start;gap:18px;background:linear-gradient(125deg,#6d4935f5,#80543df7 55%,#533b2ef5);box-shadow:0 16px 55px #0008,inset 0 0 35px #edc58c18}
+ .calendar-mode .calendar-windows{flex:1;min-height:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,minmax(44px,1fr));gap:clamp(10px,1.8dvh,20px) clamp(12px,1.6vw,24px);padding:0 0 2px}
+ .calendar-mode .calendar-window{width:100%;height:100%;min-height:44px;font-size:clamp(21px,1.8vw,29px);border-radius:26px 26px 3px 3px}
+ .calendar-mode .calendar-window .shutters{border-radius:22px 22px 0 0}
+ .calendar-mode .final-envelope{min-height:48px;padding:9px 23px;margin:0 0 2px}
+ .calendar-mode .final-envelope span{font-size:17px}
+ .calendar-mode .return-sign{right:22px;bottom:14px;width:160px;height:160px}
+ .calendar-mode .return-sign span{font-size:23px;top:33%;left:5%;right:5%;line-height:1.15}
+}
+@media(min-width:701px) and (max-height:650px){
+ .calendar-mode .calendar-panel{top:100px;bottom:22px;width:min(800px,calc(100% - 300px));padding:16px 22px;gap:12px;overflow:auto}
+ .calendar-mode .calendar-windows{min-height:260px;gap:10px 13px;flex:1 0 auto;grid-template-rows:repeat(5,minmax(42px,1fr))}
+ .calendar-mode .calendar-window{font-size:21px;min-height:42px}
+ .calendar-mode .return-sign{width:130px;height:130px;right:12px;bottom:12px}
+ .calendar-mode .return-sign span{font-size:19px;top:33%}
+}
+/* Bulut: transparent illustrated sprite poses, with its own footer space. */
+.calendar-bottom{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:16px;min-height:108px;flex:0 0 auto;width:100%}
+.calendar-bottom .final-envelope{justify-self:center}
+.bulut-lane{position:relative;width:146px;height:106px;justify-self:end;isolation:isolate}
+.bulut-lane:after{content:'';position:absolute;left:20px;right:18px;bottom:2px;height:10px;border-radius:50%;background:#ccd9e922;filter:blur(5px);z-index:-1}
+.bulut-walker{position:absolute;left:0;bottom:0;width:110px;height:110px}
+.bulut-cat{position:relative;display:block;width:110px;height:110px;background:none;border:0;padding:0;cursor:pointer;border-radius:18px;touch-action:manipulation}
+.bulut-facing{display:block;width:100%;height:100%}
+.bulut-sprite{display:block;width:100%;height:100%;background-image:url('/images/bulut-sprites.png');background-size:400% 200%;background-repeat:no-repeat;background-position:100% 0;filter:drop-shadow(1px 0 1px #eff6ffcc) drop-shadow(-1px 0 1px #dae8f7aa) drop-shadow(0 0 7px #b5d4ed88);transition:filter .25s}
+.bulut-cat:hover .bulut-sprite,.bulut-cat:focus-visible .bulut-sprite{filter:drop-shadow(0 0 2px #f4f8ff) drop-shadow(0 0 10px #c4e1ffbb)}
+.bulut-name{position:absolute;z-index:2;bottom:103%;left:50%;transform:translate(-50%,5px);opacity:0;pointer-events:none;background:#162b3de8;color:#f4f1e9;border:1px solid #c5d7e488;border-radius:14px;padding:5px 12px;font:italic 16px/1.2 Georgia,serif;box-shadow:0 4px 12px #0003;transition:opacity .2s,transform .2s}
+.bulut-cat:hover .bulut-name,.bulut-cat:focus-visible .bulut-name,.bulut-cat.show-name .bulut-name{opacity:1;transform:translate(-50%,0)}
+.bulut-walk .bulut-walker{animation:bulut-stroll 8s linear both}
+.bulut-walk .bulut-facing{animation:bulut-face 8s step-end both}
+.bulut-walk .bulut-sprite{animation:bulut-walk-frames .7s step-end infinite}
+.bulut-groom .bulut-sprite{animation:bulut-groom-frames 1s step-end infinite}
+.bulut-sit .bulut-sprite{background-position:100% 0;animation:bulut-breathe 3s ease-in-out infinite}
+.bulut-sleep .bulut-sprite{background-position:66.666667% 100%;animation:bulut-sleep-frames 3s step-end infinite,bulut-breathe 3s ease-in-out infinite;transform-origin:50% 85%}
+@keyframes bulut-walk-frames{0%,100%{background-position:0 0}33%{background-position:33.333333% 0}66%{background-position:66.666667% 0}}
+@keyframes bulut-groom-frames{0%,100%{background-position:0 100%}50%{background-position:33.333333% 100%}}
+@keyframes bulut-sleep-frames{0%,100%{background-position:66.666667% 100%}50%{background-position:100% 100%}}
+@keyframes bulut-stroll{0%,100%{transform:translateX(0)}45%,55%{transform:translateX(28px)}}
+@keyframes bulut-face{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes bulut-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.025)}}
+@media(max-width:700px){.calendar-bottom{display:flex;flex-direction:column;gap:8px;min-height:0}.calendar-bottom .final-envelope{align-self:center}.bulut-lane{align-self:flex-end;width:126px;height:92px}.bulut-walker,.bulut-cat{width:94px;height:94px}.bulut-name{font-size:15px;bottom:96%}}
+@media(min-width:701px) and (max-height:650px){.calendar-bottom{grid-template-columns:minmax(0,1fr) 126px;min-height:92px}.bulut-lane{width:126px;height:92px}.bulut-walker,.bulut-cat{width:94px;height:94px}}
+@media(prefers-reduced-motion:reduce){.bulut-sprite{animation:none!important;background-position:66.666667% 100%!important}.bulut-walker,.bulut-facing{animation:none!important;transform:none!important}}
+/* Zarf kaldırıldı. Bulut panelin içinde dolaşır; sadece kedinin kendisi etkileşimlidir. */
+.calendar-cat-space{height:94px;min-height:94px;flex:0 0 94px;pointer-events:none}
+.calendar-panel .bulut-lane{position:absolute;inset:10px;width:auto;height:auto;z-index:5;pointer-events:none;--cat-size:108px}
+.calendar-panel .bulut-lane:after{display:none}
+.calendar-panel .bulut-walker{position:absolute;left:calc(var(--cat-x)*(100% - var(--cat-size)));top:calc(var(--cat-y)*(100% - var(--cat-size)));bottom:auto;width:var(--cat-size);height:var(--cat-size);transition:left 9s linear,top 9s linear;animation:none;transform:none}
+.calendar-panel .bulut-cat{width:100%;height:100%;pointer-events:auto}
+.calendar-panel .bulut-facing{animation:none;transform:scaleX(var(--cat-facing))}
+.calendar-panel .bulut-sprite,.calendar-panel .bulut-cat:focus-visible .bulut-sprite,.calendar-panel .bulut-cat:hover .bulut-sprite{filter:none}
+@media(hover:hover) and (pointer:fine){.calendar-panel .bulut-cat:hover .bulut-sprite{filter:drop-shadow(1px 0 1px #eff6ffcc) drop-shadow(-1px 0 1px #dae8f7aa) drop-shadow(0 0 9px #b5d4edbb)}}
+/* Çatı kenarında ve pencere eşiklerinde düzensiz biriken kar. */
+.calendar-panel:before{content:'';position:absolute;left:-1px;right:-1px;top:-6px;height:23px;pointer-events:none;z-index:2;border-radius:48% 40% 35% 28% / 50% 65% 45% 40%;background:radial-gradient(ellipse at 12% 15%,#fffdfa 0 14%,transparent 15%),radial-gradient(ellipse at 48% 20%,#fffdfa 0 24%,transparent 25%),linear-gradient(#f4f6f1 15%,#d7e3e8 70%,#b4c6d0);box-shadow:0 4px 7px #23303a33,inset 0 3px 4px #fff8;clip-path:polygon(0 25%,4% 16%,9% 24%,15% 10%,23% 20%,31% 8%,40% 16%,48% 5%,55% 16%,64% 10%,71% 23%,80% 12%,89% 22%,96% 14%,100% 26%,100% 78%,94% 76%,86% 90%,78% 77%,67% 83%,58% 70%,49% 90%,40% 75%,31% 91%,22% 75%,12% 87%,4% 72%,0 81%)}
+.calendar-window:after{content:'';position:absolute;left:-5px;right:-5px;bottom:-5px;height:9px;border-radius:65% 40% 30% 35%;background:linear-gradient(#fffef9,#dce7e9 70%,#b9cdd5);box-shadow:0 3px 3px #1c30352b;pointer-events:none;z-index:2}
+.calendar-window:nth-child(3n):after{height:12px;border-radius:35% 70% 30% 45%;left:-3px}
+.calendar-window:nth-child(4n):after{height:7px;right:-3px;border-radius:60% 30% 50% 30%}
+@media(max-width:700px){.calendar-panel .bulut-lane{--cat-size:88px;inset:8px}.calendar-cat-space{height:84px;min-height:84px;flex-basis:84px}.calendar-panel:before{height:17px;top:-4px}.calendar-window:after{height:7px}.calendar-window:nth-child(3n):after{height:9px}}
+@media(prefers-reduced-motion:reduce){.calendar-panel .bulut-walker{transition:none!important;left:6%;top:calc(100% - var(--cat-size))}}
+/* Bulut yalnızca pencerelerin ALTINDAKİ gerçek yerleşim satırında yürür. */
+.calendar-cat-strip{position:relative;width:100%;max-width:100%;height:112px;min-height:112px;flex:0 0 112px;isolation:isolate}
+.calendar-panel .calendar-cat-strip .bulut-lane{position:absolute;inset:0 10px;width:auto;max-width:none;height:100%;pointer-events:none;--cat-size:108px}
+.calendar-panel .calendar-cat-strip .bulut-walker{top:auto;bottom:0;left:calc(var(--cat-x)*(100% - var(--cat-size)));width:var(--cat-size);height:var(--cat-size);transition:left 9s linear;transform:none;animation:none}
+.calendar-mode .calendar-panel{overflow-x:hidden}
+.calendar-panel:before{left:0;right:0;top:0;height:22px;border-radius:45% 40% 35% 25% / 45% 50% 50% 35%;clip-path:polygon(0 0,100% 0,100% 65%,98% 73%,96% 57%,92% 81%,89% 64%,85% 77%,80% 58%,76% 83%,71% 64%,65% 79%,60% 60%,55% 84%,50% 62%,44% 79%,39% 58%,33% 82%,28% 64%,22% 78%,17% 57%,12% 80%,7% 63%,3% 75%,0 65%)}
+.calendar-window:after{left:-3px;right:-3px;bottom:-4px;height:11px;border-radius:25% 55% 35% 25%;background:radial-gradient(ellipse at 25% 30%,#fffef9 0 28%,transparent 31%),radial-gradient(ellipse at 72% 15%,#f9fcf8 0 40%,transparent 43%),linear-gradient(#f3f8f4,#c8dce3);clip-path:polygon(0 45%,7% 29%,16% 38%,25% 18%,36% 26%,47% 10%,57% 28%,68% 19%,79% 34%,88% 23%,96% 40%,100% 54%,100% 88%,85% 93%,70% 87%,55% 96%,40% 88%,25% 94%,10% 87%,0 90%)}
+.calendar-window:nth-child(3n):after{height:13px;transform:scaleX(-1);border-radius:40% 30% 45% 20%}
+.calendar-window:nth-child(4n):after{height:9px;border-radius:30% 40% 20% 50%}
+.snow-corner{position:absolute;bottom:0;width:140px;max-width:34%;height:40px;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 20% 100%,#f8faf5 0 43%,transparent 45%),radial-gradient(ellipse at 55% 95%,#e9f2ef 0 44%,transparent 46%),radial-gradient(ellipse at 86% 100%,#d5e5e9 0 38%,transparent 40%);filter:drop-shadow(0 3px 2px #213d4b33)}
+.snow-corner-left{left:-10px;transform:rotate(3deg)}
+.snow-corner-right{right:-10px;transform:scaleX(-1) rotate(3deg)}
+@media(min-width:701px) and (min-height:651px){.calendar-mode .calendar-panel{overflow-y:hidden}}
+@media(max-width:700px){.calendar-cat-strip{height:94px;min-height:94px;flex-basis:94px}.calendar-panel .calendar-cat-strip .bulut-lane{--cat-size:88px;inset:0 6px;height:100%}.snow-corner{height:30px;width:100px}.calendar-panel:before{height:17px}.calendar-window:after{height:9px}}
+@media(prefers-reduced-motion:reduce){.calendar-panel .calendar-cat-strip .bulut-walker{left:4%;top:auto;bottom:0;transition:none!important}}
+/* İnce, resimli çam ve kırmızı taneli yılbaşı çerçevesi. */
+.holiday-garland{position:absolute;inset:0;z-index:3;pointer-events:none;border:34px solid transparent;border-image-source:url('/images/calendar-garland.png');border-image-slice:12%;border-image-width:34px;border-image-repeat:stretch;opacity:.98}
+.calendar-mode .calendar-panel:before{display:none}
+.calendar-panel .calendar-windows{position:relative;z-index:1}
+.calendar-panel .calendar-cat-strip{z-index:4}
+/* Alt köşe birikintileri keskin dikdörtgen yerine yuvarlak kar yığınları. */
+.calendar-cat-strip:before,.calendar-cat-strip:after{content:'';position:absolute;bottom:-5px;width:110px;max-width:28%;height:29px;z-index:0;pointer-events:none;border-radius:70% 85% 20% 30% / 90% 100% 25% 30%;background:linear-gradient(165deg,#fffef9 8%,#edf4f3 48%,#c7dce3);box-shadow:inset 0 3px 4px #fff9,0 2px 5px #304b5533;clip-path:polygon(0 100%,0 65%,5% 48%,12% 35%,20% 29%,29% 31%,37% 15%,45% 9%,55% 14%,63% 29%,73% 34%,82% 48%,91% 57%,97% 73%,100% 100%)}
+.calendar-cat-strip:before{left:-12px}
+.calendar-cat-strip:after{right:-12px;transform:scaleX(-1);width:125px;height:34px}
+@media(min-width:701px){.calendar-mode .calendar-panel{padding-left:42px;padding-right:42px;padding-top:35px;padding-bottom:25px}}
+@media(max-width:700px){.holiday-garland{border-width:18px;border-image-width:18px}.calendar-cat-strip:before,.calendar-cat-strip:after{width:75px;height:21px}.calendar-cat-strip:before{left:0}.calendar-cat-strip:after{right:0}}
+@media(min-width:701px) and (max-height:650px){.calendar-mode .calendar-panel{padding:25px 32px 18px}.holiday-garland{border-width:25px;border-image-width:25px}}
+/* Bulut sadece soldan sağa yürür. Döngü başında görünmezken sola döner. */
+.calendar-panel .calendar-cat-strip .bulut-walker{transition:left 12s linear,opacity .35s ease;opacity:1}
+.calendar-panel .calendar-cat-strip .bulut-reset .bulut-walker{left:calc(.02*(100% - var(--cat-size)));opacity:0;transition:opacity .35s ease}
+.calendar-panel .calendar-cat-strip .bulut-facing{transform:scaleX(1);animation:none}
+.calendar-panel .calendar-cat-strip .bulut-walk .bulut-facing{transform:scaleX(1);animation:none}
+/* Daha dolgun çam dalları; çerçeve ve içerik birbirinden ayrı. */
+.holiday-garland{border-width:64px;border-image-width:64px;border-image-slice:10%;border-image-repeat:round}
+@media(min-width:701px){.calendar-mode .calendar-panel{padding:64px 68px 42px}.calendar-mode .calendar-windows{gap:clamp(10px,1.8dvh,18px) clamp(12px,1.6vw,24px)}}
+@media(max-width:700px){.holiday-garland{border-width:27px;border-image-width:27px}.calendar-mode .calendar-panel{padding:29px 25px 24px}.calendar-mode .calendar-windows{gap:10px 8px}}
+@media(min-width:701px) and (max-height:650px){.holiday-garland{border-width:44px;border-image-width:44px}.calendar-mode .calendar-panel{padding:44px 48px 28px}}
+@media(prefers-reduced-motion:reduce){.calendar-panel .calendar-cat-strip .bulut-reset .bulut-walker{opacity:1;left:4%;transition:none!important}}
+.calendar-panel .calendar-cat-strip .bulut-reset .bulut-walker{transition:none}
+/* Solda görünen başlangıç ve dinlenme noktası. */
+.calendar-panel .calendar-cat-strip .bulut-ready .bulut-walker,.calendar-panel .calendar-cat-strip .bulut-groom .bulut-walker,.calendar-panel .calendar-cat-strip .bulut-sit .bulut-walker,.calendar-panel .calendar-cat-strip .bulut-sleep .bulut-walker{left:calc(.02*(100% - var(--cat-size)));transition:opacity .25s ease;opacity:1}
+.calendar-panel .calendar-cat-strip .bulut-ready .bulut-sprite{background-position:100% 0;animation:none}
+/* Panel daralırken pencereler sabit kalır; fark sütun aralarından alınır. */
+@media(min-width:701px) and (min-height:651px){
+ .calendar-mode .calendar-panel{--original-panel:min(920px,calc(100vw - 380px));--old-gap:clamp(12px,1.6vw,24px);--kept-window:calc((var(--original-panel) - 136px - 5*var(--old-gap))/6);width:calc(var(--original-panel) - 24px);padding-left:68px;padding-right:68px;overflow:visible}
+ .calendar-mode .calendar-windows{grid-template-columns:repeat(6,var(--kept-window));column-gap:calc(var(--old-gap) - 4.8px)}
+ .holiday-garland{inset:-17px;border-width:86px;border-image-width:86px;border-image-repeat:stretch}
+}
+@media(min-width:701px) and (max-height:650px){.holiday-garland{border-width:55px;border-image-width:55px}.calendar-mode .calendar-panel{padding-left:48px;padding-right:48px}}
+/* Mobil pencere ve kedi ölçüleri aynı; sadece çerçeve dolgusu artar. */
+@media(max-width:700px){.holiday-garland{border-width:32px;border-image-width:32px;border-image-repeat:stretch}}
+@media(prefers-reduced-motion:reduce){.calendar-panel .calendar-cat-strip .bulut-ready .bulut-sprite{background-position:66.666667% 100%;animation:none!important}}
+/* Yeni izole konumlandırma: dinlenme yeri daima SOL ALT. */
+.bulut-stage-v20{position:absolute;inset:0 6px;pointer-events:none;--bulut-size:108px;z-index:5}
+.bulut-motion-v20{position:absolute;width:var(--bulut-size);height:var(--bulut-size);margin:0;transform:none;transition:none;pointer-events:none}
+.bulut-motion-v20 .bulut-cat{width:100%;height:100%;pointer-events:auto}
+.bulut-motion-v20 .bulut-facing{transform:scaleX(1)!important;animation:none!important}
+.bulut-motion-v20 .bulut-sprite,.bulut-motion-v20 .bulut-cat:focus-visible .bulut-sprite{filter:none}
+@media(hover:hover) and (pointer:fine){.bulut-motion-v20 .bulut-cat:hover .bulut-sprite{filter:drop-shadow(0 0 2px #eff6ff) drop-shadow(0 0 9px #b5d4edbb)}}
+@media(max-width:700px){.bulut-stage-v20{--bulut-size:88px}}
+@media(min-width:701px) and (min-height:651px){
+ .calendar-mode .calendar-panel{width:calc(var(--original-panel) - 48px);padding-left:54px;padding-right:54px;padding-bottom:28px;bottom:79px}
+ .calendar-mode .calendar-windows{grid-template-columns:repeat(6,var(--kept-window));column-gap:calc(var(--old-gap) - 4px)}
+ .holiday-garland{inset:-24px;border-width:108px;border-image-width:108px;border-image-repeat:stretch}
+}
+@media(min-width:701px) and (max-height:650px){.holiday-garland{border-width:64px;border-image-width:64px}}
+@media(max-width:700px){.holiday-garland{border-width:36px;border-image-width:36px}}
+@media(prefers-reduced-motion:reduce){.bulut-motion-v20{transform:none!important}.bulut-motion-v20 .bulut-sprite{background-position:66.666667% 100%!important;animation:none!important}}
+@media(min-width:701px) and (min-height:651px){.holiday-garland{inset:-54px}}
+/* v21: küçük boyut artışı, sade alt köşeler ve başlık için ayrılmış boşluk. */
+.bulut-stage-v20{--bulut-size:120px}
+.calendar-cat-strip{height:124px;min-height:124px;flex-basis:124px}
+.calendar-cat-strip:before,.calendar-cat-strip:after{content:none;display:none}
+@media(min-width:701px) and (min-height:651px){
+ .calendar-mode .story-heading{top:18px;padding:0 200px;background:none}
+ .calendar-mode .story-heading h1{font-size:clamp(32px,3.2vw,46px);line-height:1.18;margin:0 0 18px}
+ .calendar-mode .story-heading>p:last-child{margin:0 auto;line-height:1.5;font-size:16px}
+ .calendar-mode .calendar-panel{top:184px;bottom:65px;padding-top:56px}
+}
+@media(min-width:701px) and (max-height:650px){
+ .calendar-mode .story-heading{top:12px;left:14px;right:270px;padding:0}
+ .calendar-mode .story-heading h1{margin:0 0 12px;line-height:1.2}
+ .calendar-mode .story-heading>p:last-child{line-height:1.5;margin:0}
+ .calendar-mode .calendar-panel{top:118px}
+ .bulut-stage-v20{--bulut-size:104px}
+ .calendar-cat-strip{height:108px;min-height:108px;flex-basis:108px}
+}
+@media(max-width:700px){
+ .bulut-stage-v20{--bulut-size:98px}
+ .calendar-cat-strip{height:104px;min-height:104px;flex-basis:104px}
+ .calendar-mode .story-heading{padding:16px 16px 30px}
+ .calendar-mode .story-heading h1{margin:0 0 16px;line-height:1.25}
+ .calendar-mode .story-heading>p:last-child{margin:0 auto;line-height:1.6}
+}

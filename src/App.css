@@ -310,3 +310,26 @@
  .calendar-mode .story-heading h1{margin:0 0 16px;line-height:1.25}
  .calendar-mode .story-heading>p:last-child{margin:0 auto;line-height:1.6}
 }
+/* Mobil arka bahçe: her bölüm kendi yüksekliğini sayfa akışında ayırır. */
+@media(max-width:700px){
+ .winter.calendar-mode{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;height:100dvh;min-height:0;overflow-y:auto;overflow-x:hidden;gap:0}
+ .calendar-mode .topbar{position:relative;inset:auto;flex:0 0 auto;min-height:62px}
+ .calendar-mode .story-heading{position:relative;inset:auto;flex:0 0 auto;display:flex;flex-direction:column;gap:14px;padding:20px 18px 32px;margin:0;background:none}
+ .calendar-mode .story-heading h1{margin:0;font-size:clamp(25px,7vw,30px);line-height:1.25}
+ .calendar-mode .story-heading>p:last-child{margin:0 auto;font-size:14px;line-height:1.55;max-width:320px}
+ .calendar-mode .scene{position:relative;inset:auto;display:block;flex:0 0 auto;height:auto;min-height:0;padding:6px 18px 12px;overflow:visible}
+ .calendar-mode .calendar-panel{position:relative;inset:auto;transform:none;flex:none;margin:0 auto;width:100%;max-width:390px;height:auto;max-height:none;min-height:0;padding:34px 22px 28px;gap:12px;overflow:visible;animation:none}
+ .calendar-mode .calendar-windows{flex:none;min-height:0;padding:0;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(5,48px);grid-auto-rows:48px;gap:12px 8px}
+ .calendar-mode .calendar-window{min-width:0;height:48px;min-height:48px;font-size:19px}
+ .calendar-mode .holiday-garland{inset:-4px;border-width:27px;border-image-width:27px;border-image-slice:12%;border-image-repeat:round;opacity:1}
+ .calendar-mode .calendar-cat-strip{flex:0 0 104px;height:104px;min-height:104px}
+ .calendar-mode .return-sign{position:relative;inset:auto;flex:0 0 118px;align-self:flex-end;margin:14px 18px calc(16px + env(safe-area-inset-bottom,0px));width:118px;height:118px}
+}
+@media(max-width:350px){
+ .calendar-mode .calendar-windows{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(6,48px)}
+ .calendar-mode .calendar-panel{padding-left:20px;padding-right:20px}
+}
+/* Mobil çerçeve %19 daha dolgun; içeride kapladığı alan aynı. */
+@media(max-width:700px){
+ .calendar-mode .holiday-garland{inset:-9px;border-width:32px;border-image-width:32px}
+}

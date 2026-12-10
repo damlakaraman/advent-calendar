@@ -102,7 +102,7 @@ export default function App() {
     setColored(previous => previous.includes(day) ? previous : [...previous, day])
     if (!preview) setOpened(previous => previous.includes(day) ? previous : [...previous, day])
   }
-  return <main className={`winter ${snow ? '' : 'snow-off'}`} onPlayCapture={handleSurprisePlay} onPauseCapture={handleSurpriseStop} onEndedCapture={handleSurpriseStop} onErrorCapture={handleSurpriseStop}>
+  return <main className={`winter ${snow ? '' : 'snow-off'} ${back ? 'calendar-mode' : 'street-mode'}`} onPlayCapture={handleSurprisePlay} onPauseCapture={handleSurpriseStop} onEndedCapture={handleSurpriseStop} onErrorCapture={handleSurpriseStop}>
     <audio ref={ambience} src="/audio/ambience.mp3" loop preload="none" aria-label="Piyano ve şömine ambiyansı"/>
     
     <div className="snowfall" aria-hidden="true">{Array.from({ length: 55 }, (_, i) => <i key={i} style={{ '--x': `${(i * 37 + 7) % 100}%`, '--delay': `${-(i % 17)}s`, '--duration': `${9 + i % 10}s`, '--size': `${2 + i % 4}px` }}/>)}</div>
